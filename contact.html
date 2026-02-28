@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Elite Expo Hub</title>
+<meta name="description" content="Elite Expo Hub offers end-to-end exhibition solutions across India, including custom booths, octonorm stalls, theme pavilions, mezzanine booths, and event installations.">
+<meta name="keywords" content="Exhibition design India, custom exhibition booths, octonorm stalls, theme pavilions, mezzanine booths, event installations">
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="nav-container">
+    <div class="logo">Elite Expo Hub</div>
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="process.html">Our Process</a>
+      <a href="why-us.html">Why Choose Us</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="contact.html" class="nav-cta">Get in Touch</a>
+    </nav>
+  </div>
+</header>
+
+<!-- CONTACT HERO -->
+<section class="portfolio-hero reveal">
+  <h1>Get in Touch With Us</h1>
+  <p>We’d love to hear about your next exhibition project.</p>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact-section">
+  <form class="contact-form reveal" id="contactForm">
+
+    <input type="text" name="name" placeholder="Full Name" required />
+    <input type="text" name="company" placeholder="Company Name" />
+    <input type="email" name="email" placeholder="Email Address" required />
+    <input type="tel" name="phone" placeholder="Phone Number" required />
+
+    <select name="requirement" required>
+      <option value="">Type of Requirement</option>
+      <option>Custom Booth</option>
+      <option>Octonorm Stall</option>
+      <option>Theme Pavilion</option>
+      <option>Mezzanine Booth</option>
+      <option>Event Installation</option>
+    </select>
+
+    <input type="date" name="event_date" />
+    <textarea name="message" rows="5" placeholder="Message / Brief"></textarea>
+
+    <button type="submit" class="btn-primary">Send Message</button>
+    <p id="formStatus"></p>
+
+  </form>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <p>© Elite Expo Hub. All Rights Reserved.</p>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script src="assets/js/contact.js"></script>
+</body>
+</html>
