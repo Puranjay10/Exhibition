@@ -37,29 +37,64 @@
 
 <!-- CONTACT FORM -->
 <section class="contact-section">
-  <form class="contact-form reveal" id="contactForm">
+<form id="contactForm" class="contact-form" method="post">
 
-    <input type="text" name="name" placeholder="Full Name" required />
-    <input type="text" name="company" placeholder="Company Name" />
-    <input type="email" name="email" placeholder="Email Address" required />
-    <input type="tel" name="phone" placeholder="Phone Number" required />
+  <input
+    type="text"
+    name="full_name"
+    placeholder="Full Name"
+    required
+  />
 
-    <select name="requirement" required>
-      <option value="">Type of Requirement</option>
-      <option>Custom Booth</option>
-      <option>Octonorm Stall</option>
-      <option>Theme Pavilion</option>
-      <option>Mezzanine Booth</option>
-      <option>Event Installation</option>
-    </select>
+  <input
+    type="text"
+    name="company_name"
+    placeholder="Company Name"
+  />
 
-    <input type="date" name="event_date" />
-    <textarea name="message" rows="5" placeholder="Message / Brief"></textarea>
+  <input
+    type="email"
+    name="email"
+    placeholder="Email Address"
+    required
+  />
 
-    <button type="submit" class="btn-primary">Send Message</button>
-    <p id="formStatus"></p>
+  <input
+    type="tel"
+    name="phone"
+    placeholder="Phone Number"
+    required
+  />
 
-  </form>
+  <select name="requirement_type" required>
+    <option value="">Type of Requirement</option>
+    <option value="Custom Booth Design">Custom Booth Design</option>
+    <option value="Octonorm Stall">Octonorm Stall</option>
+    <option value="Theme Pavilion">Theme Pavilion</option>
+    <option value="Mezzanine Booth">Mezzanine Booth</option>
+    <option value="Event Installation">Event Installation</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <input
+    type="date"
+    name="event_date"
+    required
+  />
+
+  <textarea
+    name="message"
+    placeholder="Tell us about your requirement"
+    required
+  ></textarea>
+
+  <button type="submit" class="btn-primary">
+    Send Message
+  </button>
+
+  <p id="formStatus"></p>
+
+</form>
 </section>
 
 <!-- FOOTER -->
@@ -68,7 +103,7 @@
 </footer>
 
 <script src="assets/js/main.js"></script>
-<script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="assets/js/contact.js"></script>
 </body>
 </html>

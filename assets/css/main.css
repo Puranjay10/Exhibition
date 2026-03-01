@@ -127,7 +127,7 @@ img {
 }
 
 .hero h1 {
-  font-size: 56px;
+  font-size: 54px;
   line-height: 1.2;
   font-weight: 700;
   margin-bottom: 25px;
@@ -142,6 +142,7 @@ img {
 }
 
 .hero-buttons a {
+  margin-top: 10px;
   margin-right: 18px;
 }
 /* ================= INTRO SECTION (POWER) ================= */
@@ -155,7 +156,7 @@ img {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   gap: 80px;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .intro-text h2 {
@@ -208,28 +209,9 @@ img {
   font-size: 14px;
   opacity: 0.9;
 }
-/* ================= STATS ================= */
-.stats-bar {
-  background: #f7f7f7;
-  padding: 60px 0;
-}
 
-.stats-container {
-  max-width: 1200px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  text-align: center;
-}
-
-.stat h3 {
-  font-size: 36px;
-  color: #c2185b;
-}
-
-.stat p {
-  margin-top: 6px;
-  color: #555;
+.intro-text .btn-primary {
+  margin-top: 32px;
 }
 
 /* ================= SERVICES ================= */
@@ -285,58 +267,76 @@ img {
   margin: 10px 0;
 }
 
-/* ================= PORTFOLIO ================= */
-.portfolio-preview {
-  padding: 90px 0;
-}
 
-.portfolio-grid {
-  max-width: 1200px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-}
+/* ================= FINAL CTA (POWER) ================= */
 
-.portfolio-grid img {
-  height: 250px;
-  object-fit: cover;
-}
-
-/* ================= CTA ================= */
 .primary-cta {
-  background: #c2185b;
-  color: #fff;
+  padding: 120px 20px;
   text-align: center;
-  padding: 90px 20px;
+  background:
+    radial-gradient(
+      circle at top center,
+      rgba(194, 24, 91, 0.25),
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      #1a1a1a,
+      #111
+    );
+  color: #fff;
 }
 
 .primary-cta h2 {
-  font-size: 38px;
-  margin-bottom: 15px;
+  font-size: 44px;
+  margin-bottom: 20px;
 }
 
 .primary-cta p {
-  max-width: 700px;
-  margin: 0 auto 30px;
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 720px;
+  margin: 0 auto 40px;
+  color: #ddd;
+}
+
+/* CTA button enhancement */
+.primary-cta .btn-primary {
+  padding: 14px 36px;
+  font-size: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.primary-cta .btn-primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(194, 24, 91, 0.35);
 }
 
 /* ================= FOOTER ================= */
+/* ================= FOOTER (POLISHED) ================= */
+
 .site-footer {
-  background: #111;
+  background: #0f0f0f;
   color: #aaa;
   text-align: center;
-  padding: 25px;
+  padding: 50px 20px;
+  position: relative;
 }
 
-.intro-image img {
-  transition: opacity 0.6s ease;
+.site-footer p {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.3px;
 }
 
-.menu-toggle {
-  display: none;
-  font-size: 26px;
-  cursor: pointer;
+/* Subtle top divider */
+.site-footer::before {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 2px;
+  background: #c2185b;
+  margin: 0 auto 14px;
 }
 
 /* ===== Scroll Animations ===== */
@@ -352,15 +352,6 @@ img {
 }
 
 /* ===== PORTFOLIO PAGE ===== */
-
-.portfolio-hero {
-  padding: 100px 20px 60px;
-  text-align: center;
-}
-
-.portfolio-hero h1 {
-  font-size: 42px;
-}
 
 .portfolio-filters {
   text-align: center;
@@ -518,4 +509,256 @@ img {
 /* CTA should stay white */
 .nav-links a.nav-cta {
   color: #fff !important;
+}
+
+/* ================= SERVICES (POWER VERSION) ================= */
+.services-power {
+  padding: 120px 0;
+  background: #f9f9f9;
+}
+
+.services-power .section-header h2 {
+  font-size: 42px;
+}
+
+.services-power .services-grid {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 28px;
+}
+
+.services-power .service-card {
+  background: #fff;
+  padding: 35px 28px;
+  border-radius: 6px;
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* subtle top accent */
+.services-power .service-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: #c2185b;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.services-power .service-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.12);
+}
+
+.services-power .service-card:hover::before {
+  opacity: 1;
+}
+
+.services-power .service-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.services-power .service-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* ===== SERVICES WITH IMAGES ===== */
+
+.services-power .service-img {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  border-radius: 4px;
+}
+
+.services-power .service-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.services-power .service-card:hover .service-img img {
+  transform: scale(1.08);
+}
+
+/* ================= PORTFOLIO (POWER VERSION) ================= */
+
+.portfolio-power {
+  padding: 120px 0;
+  background:#f9f9f9;
+  color: #ffffff;
+}
+
+.portfolio-power .section-header h2,
+.portfolio-power .section-header p {
+  color: #111;
+}
+
+.portfolio-power .portfolio-grid {
+  max-width: 1200px;
+  margin: 60px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.portfolio-power .portfolio-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.portfolio-power .portfolio-item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.portfolio-power .portfolio-item:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(0,0,0,0),
+    rgba(0,0,0,0.65)
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px;
+}
+
+.portfolio-overlay h3 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.portfolio-overlay span {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+/* ================= INNER PAGE HERO (POWER) ================= */
+
+.portfolio-hero {
+  min-height: 55vh;
+  background:
+    linear-gradient(
+      rgba(0,0,0,0.65),
+      rgba(0,0,0,0.65)
+    ),
+    url("../images/inner-hero.jpg") center / cover no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 20px;
+}
+
+.portfolio-hero h1 {
+  font-size: 48px;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.portfolio-hero p {
+  max-width: 700px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #f0f0f0;
+}
+
+/* ================= SECTION RHYTHM ================= */
+
+/* Light background sections */
+.section-light {
+  background: #f9f9f9;
+}
+
+/* Dark sections already handled (portfolio-power) */
+
+
+/* ================= SPACING CONSISTENCY ================= */
+
+section {
+  scroll-margin-top: 100px;
+}
+
+.section-header {
+  margin-bottom: 60px;
+}
+
+.center-btn {
+  margin-top: 60px;
+}
+/* ================= STATS (DARK + POWER) ================= */
+
+/* ================= STATS LAYOUT ================= */
+
+.stats-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  text-align: center;
+}
+
+.stat h3 {
+  font-size: 42px;
+  color: #c2185b;
+  margin-bottom: 8px;
+}
+
+.stat p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+.dark-stats {
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(194, 24, 91, 0.15),
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      rgba(255, 255, 255, 0.05),
+      transparent 55%
+    ),
+    linear-gradient(
+      180deg,
+      #0f0f0f,
+      #111
+    );
+
+  padding: 70px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ================= STAT HOVER FEEDBACK ================= */
+
+.dark-stats .stat {
+  transition: transform 0.25s ease;
+}
+
+.dark-stats .stat:hover {
+  transform: translateY(-6px);
 }

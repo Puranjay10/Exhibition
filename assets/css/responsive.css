@@ -152,3 +152,62 @@
     font-size: 32px;
   }
 }
+
+@media (max-width: 1024px) {
+  .services-power .services-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .services-power .services-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .portfolio-power .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-power .portfolio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-power .portfolio-item img {
+    height: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolio-hero {
+    min-height: 40vh;
+  }
+
+  .portfolio-hero h1 {
+    font-size: 32px;
+  }
+
+  .portfolio-hero p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dark-stats .stats-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .primary-cta h2 {
+    font-size: 32px;
+  }
+
+  .primary-cta p {
+    font-size: 15px;
+  }
+}

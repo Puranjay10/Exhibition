@@ -56,15 +56,25 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 });
 
 // ===== SCROLL TO TOP =====
+// ===== Scroll To Top Button =====
 const scrollBtn = document.getElementById("scrollTopBtn");
 
-window.addEventListener("scroll", () => {
-  scrollBtn.style.display = window.scrollY > 300 ? "block" : "none";
-});
+if (scrollBtn) {
+  window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+      scrollBtn.style.display = "block";
+    } else {
+      scrollBtn.style.display = "none";
+    }
+  });
 
-scrollBtn.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+  scrollBtn.addEventListener("click", () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+}
 
 // ===== Intro Image Crossfade (Reference-style) =====
 const introImages = [
@@ -87,3 +97,63 @@ if (introImg) {
     }, 600);
   }, 5000);
 }
+
+// ================= STATS COUNT-UP (FINAL FIX) =================
+document.addEventListener("DOMContentLoaded", () => {
+
+  const statsSection = document.querySelector(".stats-bar");
+  const counters = document.querySelectorAll(".counter");
+
+  function animateCounter(counter) {
+    const target = parseInt(counter.dataset.target, 10);
+    if (isNaN(target)) return;
+
+    const duration = 1200;
+    const startTime = performance.now();
+
+    counter.textContent = "0";
+
+    function update(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      // Smooth ease-out
+      const easeOut = 1 - Math.pow(1 - progress, 3);
+      const value = Math.floor(easeOut * target);
+
+      counter.textContent = value;
+
+      if (progress < 1) {
+        requestAnimationFrame(update);
+      } else {
+        counter.textContent = target;
+      }
+    }
+
+    requestAnimationFrame(update);
+  }
+
+  /* Scroll animation (once) */
+  let started = false;
+
+  if (statsSection) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !started) {
+        counters.forEach(counter => animateCounter(counter));
+        started = true;
+      }
+    }, { threshold: 0.4 });
+
+    observer.observe(statsSection);
+  }
+
+  /* Hover re-trigger (ONLY that stat) */
+  document.querySelectorAll(".stat[data-counter]").forEach(stat => {
+    const counter = stat.querySelector(".counter");
+
+    stat.addEventListener("mouseenter", () => {
+      animateCounter(counter); // only this one
+    });
+  });
+
+});
