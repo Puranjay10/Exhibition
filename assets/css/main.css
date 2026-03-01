@@ -423,8 +423,26 @@ img {
 }
 
 .footer-contact {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 12px;
   font-size: 14px;
+}
+
+.footer-contact i {
+  color: #c2185b;
+  font-size: 14px;
+  min-width: 16px;
+}
+
+.footer-contact a {
+  color: #bbb;
+  transition: color 0.3s ease;
+}
+
+.footer-contact a:hover {
+  color: #c2185b;
 }
 
 .footer-contact span {
