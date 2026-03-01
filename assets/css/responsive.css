@@ -1,42 +1,77 @@
-/* ================= TABLET ================= */
+/* ================= TABLET (≤1024px) ================= */
 @media (max-width: 1024px) {
 
+  /* HERO */
   .hero h1 {
     font-size: 38px;
   }
 
-  .services-grid {
+  /* SERVICES */
+  .services-grid,
+  .services-power .services-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 
+  /* PROCESS */
   .process-steps {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* STATS */
   .stats-container {
     grid-template-columns: repeat(2, 1fr);
     row-gap: 30px;
   }
+
+  /* PORTFOLIO */
+  .portfolio-power .portfolio-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-/* ================= MOBILE ================= */
+/* ================= MOBILE (≤768px) ================= */
 @media (max-width: 768px) {
 
-  /* NAV */
+  /* ===== NAV ===== */
+  .menu-toggle {
+    display: block;
+    font-size: 26px;
+    cursor: pointer;
+  }
+
   .nav-container {
-    flex-direction: column;
+    flex-direction: row; /* keep header layout intact */
+    position: relative;
   }
 
   .nav-links {
-    margin-top: 15px;
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    padding: 20px 0;
+    text-align: center;
+    border-top: 1px solid #eee;
+    z-index: 99;
+  }
+
+  .nav-links.active {
+    display: block;
   }
 
   .nav-links a {
-    margin: 10px;
-    display: inline-block;
+    display: block;
+    margin: 12px 0;
   }
 
-  /* HERO */
+  .nav-links .nav-cta {
+    display: inline-block;
+    margin-top: 15px;
+  }
+
+  /* ===== HERO ===== */
   .hero {
     min-height: 75vh;
   }
@@ -54,91 +89,7 @@
     font-size: 16px;
   }
 
-  /* INTRO */
-  .intro-container {
-    grid-template-columns: 1fr;
-  }
-
-  .image-overlay {
-    bottom: 20px;
-    left: 20px;
-  }
-
-  /* SERVICES */
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  /* PROCESS */
-  .process-steps {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-
-  /* PORTFOLIO */
-  .portfolio-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .portfolio-grid img {
-    height: 220px;
-  }
-
-  /* CTA */
-  .primary-cta h2 {
-    font-size: 30px;
-  }
-
-  .menu-toggle {
-  display: block;
-}
-
-.nav-links {
-  display: none;
-  text-align: center;
-}
-
-.nav-links.active {
-  display: block;
-}
-}
-
-/* ================= SMALL DEVICES ================= */
-@media (max-width: 480px) {
-
-  .hero h1 {
-    font-size: 26px;
-  }
-
-  .intro-text h2 {
-    font-size: 30px;
-  }
-
-  .section-header h2 {
-    font-size: 28px;
-  }
-}
-
-@media (max-width: 768px) {
-  .hero {
-    min-height: 85vh;
-  }
-
-  .hero-content {
-    padding: 0 20px;
-    text-align: center;
-  }
-
-  .hero h1 {
-    font-size: 34px;
-  }
-
-  .hero p {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 768px) {
+  /* ===== INTRO ===== */
   .intro-container {
     grid-template-columns: 1fr;
     gap: 40px;
@@ -151,27 +102,21 @@
   .intro-text h2 {
     font-size: 32px;
   }
-}
 
-@media (max-width: 1024px) {
-  .services-power .services-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
+  /* ===== SERVICES ===== */
+  .services-grid,
   .services-power .services-grid {
     grid-template-columns: 1fr;
   }
-}
 
-@media (max-width: 1024px) {
-  .portfolio-power .portfolio-grid {
-    grid-template-columns: repeat(2, 1fr);
+  /* ===== PROCESS ===== */
+  .process-steps {
+    grid-template-columns: 1fr;
+    text-align: left;
   }
-}
 
-@media (max-width: 768px) {
+  /* ===== PORTFOLIO ===== */
+  .portfolio-grid,
   .portfolio-power .portfolio-grid {
     grid-template-columns: 1fr;
   }
@@ -179,35 +124,46 @@
   .portfolio-power .portfolio-item img {
     height: 220px;
   }
-}
 
-@media (max-width: 768px) {
-  .portfolio-hero {
-    min-height: 40vh;
-  }
-
-  .portfolio-hero h1 {
-    font-size: 32px;
-  }
-
-  .portfolio-hero p {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 768px) {
+  /* ===== STATS ===== */
   .dark-stats .stats-container {
     grid-template-columns: 1fr;
     gap: 30px;
   }
-}
 
-@media (max-width: 768px) {
+  /* ===== CTA ===== */
   .primary-cta h2 {
     font-size: 32px;
   }
 
   .primary-cta p {
     font-size: 15px;
+  }
+
+  @media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .footer-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+}
+
+/* ================= SMALL DEVICES (≤480px) ================= */
+@media (max-width: 480px) {
+
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .intro-text h2 {
+    font-size: 30px;
+  }
+
+  .section-header h2 {
+    font-size: 28px;
   }
 }

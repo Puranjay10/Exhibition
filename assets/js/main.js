@@ -157,3 +157,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
 });
+
+// ===== STAGGERED REVEAL =====
+const revealItems = document.querySelectorAll(".process-preview .reveal");
+
+revealItems.forEach((item, index) => {
+  item.style.transitionDelay = `${index * 0.15}s`;
+});
