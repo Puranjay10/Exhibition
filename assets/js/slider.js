@@ -1,21 +1,29 @@
-// ================= INTRO IMAGE SLIDER =================
-const introImages = [
-  "assets/images/home-intro-1.jpg",
-  "assets/images/home-intro-2.jpg",
-  "assets/images/home-intro-3.jpg"
+// ================= HERO BACKGROUND SLIDER =================
+const heroImages = [
+  "assets/images/hero-1.jpg",
+  "assets/images/hero-2.jpg",
+  "assets/images/hero-3.jpg"
 ];
 
-let currentIntro = 0;
-const introImg = document.querySelector(".intro-image img");
+// preload
+heroImages.forEach(src => {
+  const img = new Image();
+  img.src = src;
+});
 
-if (introImg) {
+const hero = document.querySelector(".hero");
+let heroIndex = 0;
+
+if (hero) {
   setInterval(() => {
-    currentIntro = (currentIntro + 1) % introImages.length;
-    introImg.style.opacity = "0";
+    heroIndex = (heroIndex + 1) % heroImages.length;
 
-    setTimeout(() => {
-      introImg.src = introImages[currentIntro];
-      introImg.style.opacity = "1";
-    }, 300);
-  }, 4000);
+    hero.style.background = `
+      linear-gradient(
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.75)
+      ),
+      url("${heroImages[heroIndex]}") center / cover no-repeat
+    `;
+  }, 3000);
 }

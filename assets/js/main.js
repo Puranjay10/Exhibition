@@ -83,19 +83,27 @@ const introImages = [
   "assets/images/intro-3.jpg"
 ];
 
+// 🔥 preload
+introImages.forEach(src => {
+  const img = new Image();
+  img.src = src;
+});
+
 const introImg = document.getElementById("introImage");
 let introIndex = 0;
 
 if (introImg) {
   setInterval(() => {
     introIndex = (introIndex + 1) % introImages.length;
+
     introImg.style.opacity = "0";
 
     setTimeout(() => {
       introImg.src = introImages[introIndex];
       introImg.style.opacity = "1";
-    }, 600);
-  }, 5000);
+    }, 400);
+
+  }, 3000);
 }
 
 // ================= STATS COUNT-UP (FINAL FIX) =================

@@ -8,6 +8,10 @@
 <meta name="keywords" content="Exhibition design India, custom exhibition booths, octonorm stalls, theme pavilions, mezzanine booths, event installations">
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
 </head>
 <body>
 
@@ -22,7 +26,7 @@
       <a href="about.html">About</a>
       <a href="services.html">Services</a>
       <a href="process.html">Our Process</a>
-      <a href="why-us.html">Why Choose Us</a>
+      <a href="why-us.html">Why Us</a>
       <a href="portfolio.html">Portfolio</a>
       <a href="contact.html" class="nav-cta">Get in Touch</a>
     </nav>
@@ -36,70 +40,146 @@
 </section>
 
 <!-- CONTACT FORM -->
+<!-- CONTACT SECTION -->
 <section class="contact-section">
-<form id="contactForm" class="contact-form" method="post">
+  <div class="contact-container">
 
-  <input
-    type="text"
-    name="full_name"
-    placeholder="Full Name"
-    required
-  />
+    <!-- LEFT SIDE -->
+    <div class="contact-info">
 
-  <input
-    type="text"
-    name="company_name"
-    placeholder="Company Name"
-  />
+      <h2>Let’s Build Something Amazing</h2>
+    
+      <p>
+        Whether you're planning a small stall or a large exhibition,
+        our team is here to bring your vision to life.
+      </p>
+    
+      <div class="info-item">
+        <i class="fa-solid fa-envelope"></i>
+        <span>info@eliteexpohub.com</span>
+      </div>
+    
+      <div class="info-item">
+        <i class="fa-solid fa-phone"></i>
+        <span>+91 9217032211</span>
+      </div>
+    
+      <div class="info-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <span>Delhi,India</span>
+      </div>
+    
+      <a href="tel:+919217032211" class="contact-cta">
+        Call Us Now →
+      </a>
+    
+    </div>
 
-  <input
-    type="email"
-    name="email"
-    placeholder="Email Address"
-    required
-  />
+    <!-- RIGHT SIDE FORM -->
+    <form id="contactForm" class="contact-form" method="post">
 
-  <input
-    type="tel"
-    name="phone"
-    placeholder="Phone Number"
-    required
-  />
+      <input type="text" name="full_name" placeholder="Full Name" required />
 
-  <select name="requirement_type" required>
-    <option value="">Type of Requirement</option>
-    <option value="Custom Booth Design">Custom Booth Design</option>
-    <option value="Octonorm Stall">Octonorm Stall</option>
-    <option value="Theme Pavilion">Theme Pavilion</option>
-    <option value="Mezzanine Booth">Mezzanine Booth</option>
-    <option value="Event Installation">Event Installation</option>
-    <option value="Other">Other</option>
-  </select>
+      <input type="text" name="company_name" placeholder="Company Name" />
 
-  <input
-    type="date"
-    name="event_date"
-    required
-  />
+      <input type="email" name="email" placeholder="Email Address" required />
 
-  <textarea
-    name="message"
-    placeholder="Tell us about your requirement"
-    required
-  ></textarea>
+      <input type="tel" name="phone" placeholder="Phone Number" required />
 
-  <button type="submit" class="btn-primary">
-    Send Message
-  </button>
+      <select name="requirement_type" required>
+        <option value="">Type of Requirement</option>
+        <option>Custom Booth Design</option>
+        <option>Octonorm Stall</option>
+        <option>Theme Pavilion</option>
+        <option>Mezzanine Booth</option>
+        <option>Event Installation</option>
+        <option>Other</option>
+      </select>
 
-  <p id="formStatus"></p>
+      <input type="date" name="event_date" required />
 
-</form>
+      <textarea name="message" placeholder="Tell us about your requirement" required></textarea>
+
+      <button type="submit" class="btn-primary">
+        Send Message
+      </button>
+
+      <p id="formStatus"></p>
+
+    </form>
+
+  </div>
 </section>
 
 <!-- FOOTER -->
-<footer class="site-footer">
-  <p>© Elite Expo Hub. All Rights Reserved.</p>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Brand + Contact -->
+    <div class="footer-col footer-brand">
+      <h3 class="footer-logo">Elite Expo Hub</h3>
+
+      <p class="footer-contact">
+        <i class="fa-solid fa-envelope"></i>
+        <a href="mailto:eliteexpohub@gmail.com">info@eliteexpohub.com</a>
+      </p>
+
+      <p class="footer-contact">
+        <i class="fa-solid fa-phone"></i>
+        <a href="tel:+919217032211">+91 9217032211</a>
+      </p>
+    </div>
+
+    <!-- Column 2: Axis -->
+    <div class="footer-col">
+      <h4>Elite Expo Hub</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="#why-us.html">Why us?</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Discover -->
+    <div class="footer-col">
+      <h4>Discover</h4>
+      <ul>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Social -->
+    <div class="footer-col">
+      <h4>Follow us on Social Media</h4>
+
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/profile.php?id=61588647947187" target="_blank" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+        <a href="https://www.instagram.com/eliteexpohub/" target="_blank" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/company/elite-expo-hub/" target="_blank" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a href="https://www.youtube.com/@YOURPAGE" target="_blank" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © Elite Expo Hub. All Rights Reserved.
+  </div>
 </footer>
 
 <script src="assets/js/main.js"></script>

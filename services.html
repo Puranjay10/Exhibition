@@ -11,6 +11,10 @@
 
   <link rel="stylesheet" href="assets/css/main.css" />
   <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
 </head>
 <body>
 
@@ -25,7 +29,7 @@
       <a href="about.html">About</a>
       <a href="services.html" class="active">Services</a>
       <a href="process.html">Our Process</a>
-      <a href="why-us.html">Why Choose Us</a>
+      <a href="why-us.html">Why Us</a>
       <a href="portfolio.html">Portfolio</a>
       <a href="contact.html">Contact</a>
     </nav>
@@ -45,6 +49,7 @@
   <div class="intro-container">
 
     <div class="intro-text">
+      <h2>Your Partner. <br> Every show,Every stand.</h2>
       <p>
         At Elite Expo Hub, we are at the heart of exhibition innovation. We
         specialize in designing and delivering exhibition spaces tailored to the
@@ -52,7 +57,7 @@
         entire event to life or a corporate brand looking to make a powerful
         statement on the floor.
       </p>
-
+      <br>
       <p>
         Our team of experienced exhibition professionals is dedicated to
         understanding your vision, your goals, and your audience — and
@@ -63,71 +68,78 @@
     </div>
 
     <div class="intro-image">
-      <img src="assets/images/services-1.jpg" alt="Elite Expo Hub Exhibition Services">
+      <img src="assets/images/servicespage/1.jpg" alt="Elite Expo Hub Exhibition Services">
     </div>
 
   </div>
 </section>
 
 <!-- ================= SERVICES LIST ================= -->
-<section class="services-preview">
+<section class="services-page-list">
   <div class="section-header reveal">
     <h2>What We Offer</h2>
   </div>
 
-  <div class="services-grid">
+  <div class="services-zigzag">
+    <article class="service-zigzag reveal">
+      <div class="service-zigzag-media">
+        <img src="assets/images/services/custom.jpg" alt="Custom Booth Design">
+      </div>
+      <div class="service-zigzag-content">
+        <h3>Custom Booth Design</h3>
+        <p>
+          For corporate brands that want to stand out, our custom booth designs
+          deliver exactly that. We create bespoke exhibition spaces that reflect
+          your brand identity, highlight your key products and services, and
+          create a lasting impression on every visitor who walks through.
+        </p>
+      </div>
+    </article>
 
-    <div class="service-card reveal">
-      <h3>Octonorm Stalls</h3>
-      <p>
-        Clean, modular, and versatile — our octonorm stalls are the backbone of
-        any well-organized exhibition. Ideal for organizers looking for
-        reliable, scalable solutions that can be configured to suit any floor
-        plan or layout requirement.
-      </p>
-    </div>
+    <article class="service-zigzag reveal">
+      <div class="service-zigzag-media">
+        <img src="assets/images/services/mezzanine.jpg" alt="Mezzanine Booths">
+      </div>
+      <div class="service-zigzag-content">
+        <h3>Mezzanine Booths</h3>
+        <p>
+          Make the most of your floor space with a double-decker mezzanine booth.
+          Perfect for large-format lounges, private meeting areas, or premium
+          brand experiences, our mezzanine structures combine functionality with
+          sophisticated design to maximize both space and impact.
+        </p>
+      </div>
+    </article>
 
-    <div class="service-card reveal">
-      <h3>Custom Booth Design</h3>
-      <p>
-        For corporate brands that want to stand out, our custom booth designs
-        deliver exactly that. We create bespoke exhibition spaces that reflect
-        your brand identity, highlight your key products and services, and
-        create a lasting impression on every visitor who walks through.
-      </p>
-    </div>
+    <article class="service-zigzag reveal">
+      <div class="service-zigzag-media">
+        <img src="assets/images/services/pavilion.jpg" alt="Theme Pavilions">
+      </div>
+      <div class="service-zigzag-content">
+        <h3>Theme Pavilions</h3>
+        <p>
+          Transform your exhibition space into an immersive brand world. Our
+          theme pavilions are designed to tell a story — combining striking
+          aesthetics, purposeful layouts, and creative detailing to create an
+          environment that captivates and engages at every turn.
+        </p>
+      </div>
+    </article>
 
-    <div class="service-card reveal">
-      <h3>Theme Pavilions</h3>
-      <p>
-        Transform your exhibition space into an immersive brand world. Our
-        theme pavilions are designed to tell a story — combining striking
-        aesthetics, purposeful layouts, and creative detailing to create an
-        environment that captivates and engages at every turn.
-      </p>
-    </div>
-
-    <div class="service-card reveal">
-      <h3>Mezzanine Booths</h3>
-      <p>
-        Make the most of your floor space with a double-decker mezzanine booth.
-        Perfect for large-format lounges, private meeting areas, or premium
-        brand experiences, our mezzanine structures combine functionality with
-        sophisticated design to maximize both space and impact.
-      </p>
-    </div>
-
-    <div class="service-card reveal">
-      <h3>Event Installations</h3>
-      <p>
-        From statement installations to interactive displays, we design and
-        fabricate exhibition elements that draw attention and spark
-        conversations. Whether it's a centrepiece for a large event or a
-        branded installation for a corporate showcase, our team brings
-        creativity and craftsmanship to every build.
-      </p>
-    </div>
-
+    <article class="service-zigzag reveal">
+      <div class="service-zigzag-media">
+        <img src="assets/images/services/octonorm.jpg" alt="Octonorm Stalls">
+      </div>
+      <div class="service-zigzag-content">
+        <h3>Octonorm Stalls</h3>
+        <p>
+          Clean, modular, and versatile — our octonorm stalls are the backbone of
+          any well-organized exhibition. Ideal for organizers looking for
+          reliable, scalable solutions that can be configured to suit any floor
+          plan or layout requirement.
+        </p>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -142,8 +154,74 @@
 </section>
 
 <!-- ================= FOOTER ================= -->
-<footer class="site-footer">
-  <p>© Elite Expo Hub. All Rights Reserved.</p>
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Brand + Contact -->
+    <div class="footer-col footer-brand">
+      <h3 class="footer-logo">Elite Expo Hub</h3>
+
+      <p class="footer-contact">
+        <i class="fa-solid fa-envelope"></i>
+        <a href="mailto:eliteexpohub@gmail.com">info@eliteexpohub.com</a>
+      </p>
+
+      <p class="footer-contact">
+        <i class="fa-solid fa-phone"></i>
+        <a href="tel:+919217032211">+91 9217032211</a>
+      </p>
+    </div>
+
+    <!-- Column 2: Axis -->
+    <div class="footer-col">
+      <h4>Elite Expo Hub</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="#why-us.html">Why us?</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Discover -->
+    <div class="footer-col">
+      <h4>Discover</h4>
+      <ul>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Social -->
+    <div class="footer-col">
+      <h4>Follow us on Social Media</h4>
+
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/profile.php?id=61588647947187" target="_blank" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+        <a href="https://www.instagram.com/eliteexpohub/" target="_blank" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/company/elite-expo-hub/" target="_blank" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a href="https://www.youtube.com/@YOURPAGE" target="_blank" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © Elite Expo Hub. All Rights Reserved.
+  </div>
 </footer>
 
 <script src="assets/js/main.js"></script>
