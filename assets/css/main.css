@@ -79,20 +79,30 @@ img {
   background: #fff;
   z-index: 100;
   border-bottom: 1px solid #eee;
+  height: 65px;
 }
 
 .nav-container {
-  max-width: 100%;
-  padding: 20px 40px;
-  margin: auto;
+  width: 100%;
+  height: 100%;
+  padding: 0 20px 0 10px;
+  margin: 0;
   display: flex;
   align-items: center;
 }
 
 /* LOGO */
 .logo {
-  font-size: 22px;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  height: 52px;
+  width: auto;
+  display: block;
+  object-fit: contain;
 }
 
 /* NAV LINKS CONTAINER */
@@ -1411,3 +1421,58 @@ section {
   }
 } 
 
+
+
+
+/* ----------------- */
+
+/* Floating Button */
+.quote-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background: #ff5a5f;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* Modal */
+.quote-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  justify-content: center;
+  align-items: center;
+}
+
+.quote-content {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 300px;
+  position: relative;
+}
+
+/* Close */
+.close-quote {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  cursor: pointer;
+}
+
+/* Inputs */
+.quote-content input,
+.quote-content textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 10px;
+}
