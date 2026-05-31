@@ -1,64 +1,205 @@
 <!DOCTYPE html>
+<html lang="en">
 
-<html>
 <head>
-    <title>Blogs</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blogs | Elite Expo Hub</title>
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
 
-<h1>Blogs</h1>
+<button id="scrollTopBtn">↑</button>
 
-<div id="blogs"></div>
+<!-- HEADER -->
+<header class="site-header">
+  <div class="nav-container">
+
+    <div class="logo">
+      <img src="assets/images/logo.png" alt="Elite Expo Hub Logo">
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">☰</div>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="process.html">Our Process</a>
+      <a href="why-us.html">Why Us</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="blog.html" class="active">Blogs</a>
+      <a href="contact.html" class="nav-cta">Get in Touch</a>
+    </nav>
+
+  </div>
+</header>
+
+<!-- BLOG HERO -->
+<section class="portfolio-hero reveal">
+    <h1>Blogs</h1>
+    <p>
+      Explore our latest exhibition projects, event highlights,
+      booth installations, and behind-the-scenes stories.
+    </p>
+</section>
+
+<!-- BLOGS -->
+<section class="blog-section reveal">
+  <div class="blog-container">
+    <div id="blogs" class="blog-grid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Column 1: Brand + Contact -->
+    <div class="footer-col footer-brand">
+      <h3 class="footer-logo">Elite Expo Hub</h3>
+
+      <p class="footer-contact">
+        <i class="fa-solid fa-envelope"></i>
+        <a href="mailto:eliteexpohub@gmail.com">info@eliteexpohub.com</a>
+      </p>
+
+      <p class="footer-contact">
+        <i class="fa-solid fa-phone"></i>
+        <a href="tel:+919217032211">+91 9217032211</a>
+      </p>
+    </div>
+
+    <!-- Column 2: Axis -->
+    <div class="footer-col">
+      <h4>Elite Expo Hub</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="why-us.html">Why us?</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 3: Discover -->
+    <div class="footer-col">
+      <h4>Discover</h4>
+      <ul>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="#">Blogs</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <!-- Column 4: Social -->
+    <div class="footer-col">
+      <h4>Follow us on Social Media</h4>
+
+      <div class="footer-socials">
+        <a href="https://www.facebook.com/profile.php?id=61588647947187" target="_blank" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+
+        <a href="https://www.instagram.com/eliteexpohub/" target="_blank" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+
+        <a href="https://www.linkedin.com/company/elite-expo-hub/" target="_blank" aria-label="LinkedIn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a href="https://www.youtube.com/@YOURPAGE" target="_blank" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © Elite Expo Hub. All Rights Reserved.
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
 
 <script>
+function getImageUrl(ref) {
+    const parts = ref.replace("image-", "").split("-");
+    const extension = parts.pop();
+    const dimensions = parts.pop();
+    const assetId = parts.join("-");
+
+    return `https://cdn.sanity.io/images/2kowt8sr/production/${assetId}-${dimensions}.${extension}`;
+}
+
 async function loadBlogs() {
-    try {
 
-        const query = encodeURIComponent(`
-            *[_type=="post"] | order(publishedAt desc) {
-                title,
-                slug,
-                excerpt,
-                publishedAt
-            }
-        `);
+    const query = encodeURIComponent(`
+        *[_type=="post"] | order(publishedAt desc) {
+            title,
+            slug,
+            excerpt,
+            publishedAt,
+            heroImage
+        }
+    `);
 
-        const url =
-            "https://2kowt8sr.api.sanity.io/v2021-10-21/data/query/production?query=" +
-            query;
+    const url =
+      "https://2kowt8sr.api.sanity.io/v2021-10-21/data/query/production?query=" +
+      query;
 
-        const response = await fetch(url);
-        const data = await response.json();
+    const response = await fetch(url);
+    const data = await response.json();
 
-        let html = "";
+    let html = "";
 
-        data.result.forEach(post => {
+    data.result.forEach(post => {
 
-            html += `
-                <div>
-                    <h2>
-                        <a href="post.html?slug=${post.slug.current}">
-                            ${post.title}
-                        </a>
-                    </h2>
+        let imageUrl = "";
+
+        if (post.heroImage?.asset?._ref) {
+            imageUrl = getImageUrl(post.heroImage.asset._ref);
+        }
+
+        const date = post.publishedAt
+            ? new Date(post.publishedAt).toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            })
+            : "";
+
+        html += `
+            <div class="blog-card">
+
+                <img src="${imageUrl}" alt="${post.title}">
+
+                <div class="blog-card-content">
+
+                    <h3>${post.title}</h3>
+
+                    <p class="blog-date">${date}</p>
 
                     <p>${post.excerpt || ""}</p>
 
                     <a href="post.html?slug=${post.slug.current}">
-                        Read More
+                        Read More →
                     </a>
 
-                    <hr>
                 </div>
-            `;
 
-        });
+            </div>
+        `;
+    });
 
-        document.getElementById("blogs").innerHTML = html;
-
-    } catch (error) {
-        console.error(error);
-    }
+    document.getElementById("blogs").innerHTML = html;
 }
 
 loadBlogs();

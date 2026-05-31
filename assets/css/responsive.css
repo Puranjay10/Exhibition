@@ -230,3 +230,32 @@
     font-size: 28px;
   }
 }
+
+
+@media (max-width: 992px) {
+.blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.blog-hero h1 {
+    font-size: 56px;
+}
+}
+
+@media (max-width: 768px) {
+.blog-grid {
+    grid-template-columns: 1fr;
+}
+
+.blog-hero {
+    padding: 150px 20px 80px;
+}
+
+.blog-hero h1 {
+    font-size: 42px;
+}
+
+.blog-post-title {
+    font-size: 36px;
+}
+}
