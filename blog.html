@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Blogs</title>
+</head>
+<body>
+
+<h1>Blogs</h1>
+
+<div id="blogs"></div>
+
+<script>
+async function loadBlogs() {
+    try {
+
+        const query = encodeURIComponent(`
+            *[_type=="post"] | order(publishedAt desc) {
+                title,
+                slug,
+                excerpt,
+                publishedAt
+            }
+        `);
+
+        const url =
+            "https://2kowt8sr.api.sanity.io/v2021-10-21/data/query/production?query=" +
+            query;
+
+        const response = await fetch(url);
+        const data = await response.json();
+
+        let html = "";
+
+        data.result.forEach(post => {
+
+            html += `
+                <div>
+                    <h2>
+                        <a href="post.html?slug=${post.slug.current}">
+                            ${post.title}
+                        </a>
+                    </h2>
+
+                    <p>${post.excerpt || ""}</p>
+
+                    <a href="post.html?slug=${post.slug.current}">
+                        Read More
+                    </a>
+
+                    <hr>
+                </div>
+            `;
+
+        });
+
+        document.getElementById("blogs").innerHTML = html;
+
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+loadBlogs();
+</script>
+
+</body>
+</html>
